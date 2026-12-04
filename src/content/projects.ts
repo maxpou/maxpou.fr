@@ -1,3 +1,4 @@
+import AoE2SavEditorImg from '../assets/projects/aoE2SavEditor.png'
 import AvionImg from '../assets/projects/avion.jpg'
 import DictionaryGameImg from '../assets/projects/dictionary-game.png'
 import DockerSymfonyImg from '../assets/projects/docker-symfony.png'
@@ -78,6 +79,12 @@ export const projects = [
     description:
       'I built this to show a friend how powerful compound interest is.',
     url: '/apps/compound-interest-calculator',
+  },
+  {
+    name: 'AoE2 Save Editor',
+    image: AoE2SavEditorImg,
+    description: 'A save editor for Age of Empires II: DE games.',
+    url: 'https://aoe2sav.netlify.app',
   },
   {
     icon: '🍕',
