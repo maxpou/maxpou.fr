@@ -20,7 +20,7 @@
   "scripts": {
     "dev": "astro dev",
     "deploy": "astro check && astro build && gh-pages -d dist",
-    "import-recipes": "tsx scripts/import-recipes.ts && prettier --write 'src/content/recipes/*.mdx'",
+    "import-recipes": "tsx --env-file-if-exists=.env scripts/import-recipes.ts && prettier --write 'src/content/recipes/*.mdx'",
     "start": "astro dev --host",
     "build": "astro check && astro build",
     "preview": "astro preview",

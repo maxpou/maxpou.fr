@@ -7,7 +7,8 @@ import type {
 } from '@notionhq/client/build/src/api-endpoints'
 import { NotionToMarkdown } from 'notion-to-md'
 
-const NOTION_TOKEN = 'secret_VMuj8eNDHEfJp39DM0PWJTVtcZ9XnzTHPlZGGBHVd7y'
+const NOTION_TOKEN = process.env.NOTION_TOKEN
+if (!NOTION_TOKEN) throw new Error('Missing NOTION_TOKEN in .env')
 const DS_ID = '908d6a7b-4653-4d74-b34e-1d6b94a79f6f'
 
 const notion = new Client({
