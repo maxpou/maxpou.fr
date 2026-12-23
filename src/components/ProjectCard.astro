@@ -8,6 +8,7 @@ interface Props {
     description: string
     url: string
     image?: ImageMetadata
+    imageFit?: 'cover' | 'contain'
     icon?: string
   }
 }
@@ -28,8 +29,11 @@ const isGitHub = project.url.startsWith('https://github.com/')
       src={project.image as ImageMetadata}
       alt={`${project.name} description image`}
       width={420}
-      height={224}
-      class="h-56 w-full rounded-b-none rounded-t-lg object-cover transition bg-white"
+      height={project.imageFit === 'contain' ? 420 : 224}
+      class:list={[
+        'h-56 w-full rounded-b-none rounded-t-lg transition bg-white',
+        project.imageFit === 'contain' ? 'object-contain' : 'object-cover',
+      ]}
     />
   )}
   {project.icon && (
