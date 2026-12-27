@@ -1,10 +1,12 @@
 import AoE2SavEditorImg from '../assets/projects/aoE2SavEditor.png'
 import AvionImg from '../assets/projects/avion.jpg'
+import CompoundImg from '../assets/projects/compound.webp'
 import DictionaryGameImg from '../assets/projects/dictionary-game.png'
 import DockerSymfonyImg from '../assets/projects/docker-symfony.png'
 import GitVubImg from '../assets/projects/gitvub.png'
 import MorningDewImg from '../assets/projects/morning-dew.png'
 import PedalyzeImg from '../assets/projects/pedalyze.jpg'
+import PizzaImg from '../assets/projects/pizza.webp'
 import RecipesImg from '../assets/projects/recipes.jpg'
 import RunnerDashboard from '../assets/projects/runner-dashboard.jpeg'
 import MaxpouFrImg from '../assets/projects/website.jpg'
@@ -74,24 +76,26 @@ export const projects = [
     highlighted: false,
   },
   {
-    icon: '💰',
     name: 'Compound Interest Calculator',
+    image: CompoundImg,
     description:
       'I built this to show a friend how powerful compound interest is.',
     url: '/apps/compound-interest-calculator',
   },
   {
-    name: 'AoE2 Save Editor',
-    image: AoE2SavEditorImg,
-    description: 'A save editor for Age of Empires II: DE games.',
-    url: 'https://aoe2sav.netlify.app',
-  },
-  {
-    icon: '🍕',
     name: 'Neapolitan Pizza Dough Calculator',
+    image: PizzaImg,
+    imageFit: 'contain' as const,
     description:
       'I always forget the quantities for my Neapolitan pizzas, so I made this.',
     url: '/apps/pizza-dough-calculator',
+  },
+    {
+    name: 'AoE2 Save Editor',
+    image: AoE2SavEditorImg,
+    imageFit: 'contain' as const,
+    description: 'A save editor for Age of Empires II: DE games.',
+    url: 'https://aoe2sav.netlify.app',
   },
   {
     name: 'maxpou.fr',
