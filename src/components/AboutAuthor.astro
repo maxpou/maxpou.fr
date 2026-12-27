@@ -1,6 +1,17 @@
 ---
 import { Image } from 'astro:assets'
 import ProfilePicture from '../assets/profile-picture.jpeg'
+import Bluesky from './icons/BlueskyIcon'
+import Github from './icons/Github'
+import Linkedin from './icons/Linkedin'
+import Twitter from './icons/Twitter'
+
+const socials = [
+  { href: 'https://twitter.com/_maxpou', Icon: Twitter },
+  { href: 'https://bsky.app/profile/maxpou.fr', Icon: Bluesky },
+  { href: 'https://github.com/maxpou', Icon: Github },
+  { href: 'https://www.linkedin.com/in/maxpou', Icon: Linkedin },
+]
 ---
 
 <div
@@ -30,11 +41,21 @@ import ProfilePicture from '../assets/profile-picture.jpeg'
       also an indie hacker behind
       <a href="https://pedalyze.bike">Pedalyze</a> and
       <a href="https://youtube-mate.com">YoutubeMate</a>. When I'm not
-      shipping, you can find me cooking, cycling or running. I'm also on
-      <a href="https://twitter.com/_maxpou">Twitter</a>,
-      <a href="https://bsky.app/profile/maxpou.fr">Bluesky</a>,
-      <a href="https://github.com/maxpou">GitHub</a>, and
-      <a href="https://www.linkedin.com/in/maxpou">LinkedIn</a>.
+      shipping, you can find me cooking, cycling or running.
     </p>
+    <ul class="mt-4 flex justify-center gap-4 sm:justify-start">
+      {
+        socials.map(({ href, Icon }) => (
+          <li>
+            <a
+              href={href}
+              class="block text-gray-500 hover:text-gray-700 dark:text-gray-100 dark:hover:text-mainYellow"
+            >
+              <Icon width={20} height={20} fill="currentColor" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </div>
