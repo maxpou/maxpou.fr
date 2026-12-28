@@ -18,7 +18,7 @@ export const projects = [
     image: PedalyzeImg,
     description:
       'Fix your bike fit with a photo and get personalized recommendations to improve your cycling performance.',
-    url: 'http://pedalyze.bike',
+    url: 'https://pedalyze.bike',
     ghIcon: false,
     highlighted: true,
   },
