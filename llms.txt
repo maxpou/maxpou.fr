@@ -81,7 +81,7 @@ Maxence Poutord is a software engineer and public speaker. This site holds his b
 
 ## Apps
 
-- [Pedalyze](http://pedalyze.bike): Fix your bike fit with a photo and get personalized recommendations to improve your cycling performance.
+- [Pedalyze](https://pedalyze.bike): Fix your bike fit with a photo and get personalized recommendations to improve your cycling performance.
 - [YoutubeMate](https://youtube-mate.com): An AI assistant that generates summaries of YouTube videos and saves you precious time!
 - [Avion](https://avion-game.netlify.app): A 3D flight simulator in your browser. No install, no account, just pick a plane and fly.
 - [Runner Dashboard](https://runner-dashboard.maxpou.fr/): A dashboard I use to calculate pace, estimate finish times, and plan nutrition during a race.
