@@ -28,26 +28,27 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.9",
-    "@astrojs/mdx": "^7.0.0",
-    "@astrojs/preact": "^6.0.0",
-    "@astrojs/rss": "^4.0.18",
-    "@astrojs/sitemap": "^3.7.3",
-    "@notionhq/client": "^5.6.0",
-    "@tailwindcss/typography": "^0.5.19",
-    "@tailwindcss/vite": "^4.1.17",
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/preact": "^6.1.7",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@notionhq/client": "^5.35.2",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/jsonld": "^1.5.15",
-    "@vercel/og": "^0.6.4",
-    "astro": "^7.0.0",
-    "astro-expressive-code": "^0.41.4",
-    "notion-to-md": "^3.1.9",
-    "preact": "^10.25.1",
-    "tailwindcss": "^4.1.17",
-    "typescript": "^5.9.0"
+    "@vercel/og": "^1.4.0",
+    "astro": "^7.5.3",
+    "astro-expressive-code": "^0.44.4",
+    "notion-to-md": "^3.1.12",
+    "preact": "^11.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.3.10",
-    "prettier": "^3.7.4",
-    "tsx": "^4.19.2"
+    "@biomejs/biome": "2.6.12",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16"
   }
 }

@@ -1,4 +1,4 @@
-import type { JSX } from 'preact'
+import type { JSX, TargetedEvent } from 'preact'
 // biome-ignore lint/correctness/noUnusedImports: Needed for JSX types
 import * as React from 'preact/compat'
 import { useState } from 'preact/hooks'
@@ -70,7 +70,7 @@ function SliderField({
   step,
   hint,
 }: SliderFieldProps): JSX.Element {
-  const handleInput = (e: JSX.TargetedEvent<HTMLInputElement>) =>
+  const handleInput = (e: TargetedEvent<HTMLInputElement>) =>
     onChange(Number(e.currentTarget.value))
 
   return (
