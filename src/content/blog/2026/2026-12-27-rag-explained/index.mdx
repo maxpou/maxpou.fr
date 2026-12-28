@@ -1,0 +1,315 @@
+---
+title: RAG, Explained with Pizza
+description:
+  "LLMs don't know anything about your documents. RAG fixes that. Here's how it works, from chunking
+  to the final prompt."
+slug: rag-explained-with-pizza
+date: 2026-12-27
+language: en
+cover: ./cover.webp
+tags: ['AI']
+---
+
+import Info from '../../../../components/MDX/Info.astro'
+import ChunkingComponent from '../../../../components/apps/blog/ChunkingComponent'
+import RagPipelineComponent from '../../../../components/apps/blog/RagPipelineComponent'
+
+If you ask an LLM a question about your company wiki (e.g. _"what's the remote policy in my
+company?"_) or about something recent (e.g. _"What's the current state of the AI industry?"_),
+there's a good chance the answer will be wrong.
+
+A Large Language Model can only answer questions from what it saw during the training.
+After that, it's completely blind. Also, it doesn't have access to your company wiki. And you
+probably already saw it, but when a model doesn't know the answer, it often tries to guess it.
+
+A quick win is to pass the 20 pages of your company wiki to the prompt. But, if your company has
+thousands of pages, the cost of a query will skyrocket. For the 2nd example, we're already far over
+the limit. We can't just inject into the prompt everything the internet has produced since its
+latest training.
+
+## RAG in a nutshell
+
+The _magic trick_ used by many of the AI tools we use (ChatGPT/Claude/Cursor/Mistral...) is called
+Retrieval-Augmented Generation (RAG). Instead of answering the user with plausible and generic data,
+it can answer more specifically and with sourced data.
+
+Example: "How long can people wait for a pizza?".
+
+- without RAG: _"Usually between 20 and 45 minutes, depending on how busy the restaurant is."_
+- with RAG: _"Most guests accept 25 minutes for the pizza, and 15 minutes for the first drink.
+  [customer-survey.md#1]"_
+
+Under the hood it works like this. A two-step pipeline where vectors are keys.
+
+![The two RAG pipelines: indexing turns documents into vectors stored in a database, querying uses these vectors to build the prompt and answer the question](./pipeline.png)
+
+## Embedding: from meaning to distance
+
+In a
+[previous post](/blog/how-computers-learned-to-talk-like-humans/#neural-networks-learning-instead-of-programming),
+we saw that libraries like word2vec turned words into vectors in order to compare them. Nowadays,
+modern embedding models use a larger granularity (like sentences).
+
+So a sentence like "The wait was too long" will be translated into an array of 384 numbers:
+`[-0.02, 0.02, -0.03, 0.02, ...]` (the size depends on the model). This big array is called
+**embedding**.
+
+To compare the similarity between two embeddings, think about a meaning map where each point is an
+embedding (with a bit more than 2 or 3 dimensions!). If two dots are close, it probably means they
+mean the same thing.
+
+![Three sentences shown as strips of 384 numbers, then placed on a map where sentences with similar meanings sit close together](./embedding.png)
+
+To get distance between two embeddings, we use the cosine similarity.
+
+<math display="block">
+  <mrow>
+    <mi>similarity</mi>
+    <mo stretchy="false">(</mo>
+    <mi>A</mi>
+    <mo>,</mo>
+    <mi>B</mi>
+    <mo stretchy="false">)</mo>
+    <mo>=</mo>
+    <mi>cos</mi>
+    <mo stretchy="false">(</mo>
+    <mi>θ</mi>
+    <mo stretchy="false">)</mo>
+    <mo>=</mo>
+    <mfrac>
+      <mrow>
+        <mi>A</mi>
+        <mo>·</mo>
+        <mi>B</mi>
+      </mrow>
+      <mrow>
+        <mo>‖</mo>
+        <mi>A</mi>
+        <mo>‖</mo>
+        <mo>‖</mo>
+        <mi>B</mi>
+        <mo>‖</mo>
+      </mrow>
+    </mfrac>
+    <mo>=</mo>
+    <mfrac>
+      <mrow>
+        <munderover>
+          <mo>∑</mo>
+          <mrow>
+            <mi>i</mi>
+            <mo>=</mo>
+            <mn>1</mn>
+          </mrow>
+          <mi>n</mi>
+        </munderover>
+        <msub>
+          <mi>A</mi>
+          <mi>i</mi>
+        </msub>
+        <msub>
+          <mi>B</mi>
+          <mi>i</mi>
+        </msub>
+      </mrow>
+      <mrow>
+        <msqrt>
+          <mrow>
+            <munderover>
+              <mo>∑</mo>
+              <mrow>
+                <mi>i</mi>
+                <mo>=</mo>
+                <mn>1</mn>
+              </mrow>
+              <mi>n</mi>
+            </munderover>
+            <msubsup>
+              <mi>A</mi>
+              <mi>i</mi>
+              <mn>2</mn>
+            </msubsup>
+          </mrow>
+        </msqrt>
+        <msqrt>
+          <mrow>
+            <munderover>
+              <mo>∑</mo>
+              <mrow>
+                <mi>i</mi>
+                <mo>=</mo>
+                <mn>1</mn>
+              </mrow>
+              <mi>n</mi>
+            </munderover>
+            <msubsup>
+              <mi>B</mi>
+              <mi>i</mi>
+              <mn>2</mn>
+            </msubsup>
+          </mrow>
+        </msqrt>
+      </mrow>
+    </mfrac>
+  </mrow>
+</math>
+
+The result goes from -1 to 1: the closer to 1, the closer the meanings.
+
+## Chunking
+
+When you crawl data, you quickly realize that not everything in a page is useful. So the first thing
+to do is to remove HTML headers, footers, cookie banners, JS scripts, ads etc. Same goes for images
+and PDFs. It's tough work to only get what really matters.
+
+Once we have clean documents, a new problem surfaces. How do we store them? A lazy way could be to
+just embed the whole document. But the more topics we have in a vector, the blurrier it gets. If we
+have in the same document something that mentions the "Acceptable wait" of a restaurant, the
+"Delivery" and the "origin of the product", it will be hard to get the meaning of this document. On
+the other hand, if we cut too much, we will lose context.
+
+A good way to do so is to chunk by heading. If a section is still too long, cut it by size with some
+overlap. Try it yourself!
+
+<ChunkingComponent client:visible />
+
+## Data retrieval
+
+Now we have a DB full of chunks (Postgres + pgvector does the job well), let's see how we retrieve
+it...
+
+<Info title="💡 Talking about DB...">
+  By the way, here's some quick math about what you could expect if you store data for 3 million
+  websites/20 pages per site and 5 chunks per page. That's 300 million chunks. If we keep the
+  embeddings of 384 (4 bytes each), the vectors alone weigh about 460 GB, before the text and the
+  index!
+</Info>
+
+First we have to embed the question. It sounds obvious, but it has to be the same embedding model as
+the one used in the DB to embed the chunks!
+
+```js
+> embed("Is the service slow at Peppe Pizza?")
+
+// [-0.05, 0.03, -0.01, 0.08, -0.09, -0.03, ... 378 more]
+```
+
+Then we search in a DB full of vectors. With the right index, tools like pgvector allow you to do
+lightning fast queries across millions of chunks (the results are approximate, but good enough).
+But, a vector search is not like a classic SQL `WHERE`. Every result has a score associated to it.
+And the first result is not always the right one.
+
+| Rank | Passage                                                                                                   | Similarity | Answers the question?              |
+| ---- | --------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------- |
+| 1    | **Peppe Pizza menu, Opening hours.** Open Tuesday to Sunday, from 12:00 to 14:30 and from 19:00 to 23:00. | 0.56       | No. Right restaurant, wrong topic. |
+| 2    | **Guest reviews, Peppe Pizza.** We waited 50 minutes for two pizzas, and they came out lukewarm.          | 0.50       | **Yes**                            |
+
+Here you can see the 1st result doesn't answer the initial question. The answer is on the 2nd chunk.
+We usually select the first 10 results. This is also called **Top K**.
+
+In order to select the right candidate, we have to perform a 2nd operation: **Reranking**. Finding
+the top 10 candidates is a fast but rough operation, while the reranker is slow but precise.
+
+| Passage                | Vector search | Reranker         |
+| ---------------------- | ------------- | ---------------- |
+| Opening hours          | 0.56, rank 1  | 0.17, rank 2     |
+| "We waited 50 minutes" | 0.50, rank 2  | **0.86, rank 1** |
+
+With this operation, we're now able to select the chunk with the best score.
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="-10 0 900 160"
+  style="display:block;width:100%;height:auto;margin:2rem 0;border-radius:0.5rem;background:#fff"
+  role="img"
+  aria-label="Funnel: 300 million chunks, vector search keeps 10, the reranker keeps 5, which go into the prompt"
+>
+  <g fill="#fde0d0" stroke="#14181f" stroke-width="2">
+    <path d="M10 15h190v130H10z" />
+    <path d="M330 45h130v70H330z" />
+    <path d="M590 62h80v36h-80z" />
+  </g>
+  <g
+    stroke="#14181f"
+    stroke-width="2.500"
+    fill="none"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M212 80h104M308 73l8 7-8 7M472 80h104M568 73l8 7-8 7M682 80h84M758 73l8 7-8 7" />
+  </g>
+  <g text-anchor="middle" font-size="17" font-weight="650" fill="#14181f">
+    <text x="105" y="86">
+      {'300M chunks'}
+    </text>
+    <text x="395" y="86">
+      {'10 candidates'}
+    </text>
+    <text x="630" y="86">
+      {'5 best'}
+    </text>
+  </g>
+  <g transform="translate(782 40) scale(1.1111)">
+    <rect
+      x="10"
+      y="6"
+      width="52"
+      height="60"
+      rx="7"
+      fill="#fff"
+      stroke="#14181f"
+      stroke-width="2.4"
+    />
+    <rect x="17" y="13" width="38" height="9" rx="3" fill="#e3e6eb" />
+    <rect x="17" y="26" width="38" height="8" rx="3" fill="#f9ab84" />
+    <rect x="17" y="37" width="38" height="8" rx="3" fill="#f9ab84" />
+    <rect x="17" y="50" width="38" height="9" rx="3" fill="#7db3f0" />
+  </g>
+  <g text-anchor="middle" font-size="15" fill="#545d6b">
+    <text x="264" y="60">
+      {'Vector search'}
+    </text>
+    <text x="264" y="110">
+      {'fast, rough'}
+    </text>
+    <text x="524" y="60">
+      {'Reranker'}
+    </text>
+    <text x="524" y="110">
+      {'slow, precise'}
+    </text>
+    <text x="822" y="146">
+      {'Prompt'}
+    </text>
+  </g>
+</svg>
+
+Why not rerank everything? As mentioned earlier, this operation is slow. At 350 chunks/second,
+reranking 300M chunks would take around 10 days... per question!
+
+## Building the prompt
+
+Now that we're able to retrieve relevant data from our DB, let's tackle the easiest part: building
+the prompt and sending it to the LLM.
+
+There are two important rules though:
+
+1. Rule #1: _Cite the passage id after each claim._
+2. Rule #2: _If the passages do not contain the answer, say "I don't know based on the pages we
+   crawled"._
+
+They aim to reduce invented text and let the user verify the facts by checking the source.
+
+![The full prompt (rules, retrieved passages and question) next to four possible answers: a sourced one with the full prompt, "I don't know" when the passages lack the answer, a partly invented one without the rules, and a generic guess without rules or passages](./prompt.png)
+
+## Limits
+
+RAG is not a silver bullet though, it's designed for finding, not counting. Questions like "What do
+customers complain about most at pizzerias" require going through many pages, and RAG only reads a
+few of them. It only works if one of your indexed documents already did the counting.
+
+## Let's wrap it up!
+
+Now let's animate the initial diagram. To keep it simple, I deliberately left out the reranker.
+
+<RagPipelineComponent client:visible />
