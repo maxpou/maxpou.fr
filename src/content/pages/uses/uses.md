@@ -8,14 +8,13 @@ cover: ./desktop.jpg
 ---
 
 This page is somewhat inspired by [Wes Bos' Uses](https://wesbos.com/uses/) page. Keep in mind that
-I'm mostly doing Frontend development and I'm also a nomadic worker. In other words, I'm 100% remote
-and I travel often.
+I'm a nomadic worker. In other words, I'm 100% remote and I travel often.
 
 ## Gear
 
 ![laptop picture](./battlestation.jpeg)
 
-- MacBook Pro M1 (13-inch)
+- MacBook Pro M1 (2021 / 13-inch)
 - 27" screen (QHD). **No dual screen.** I've found myself more focused with only one screen.
 - [Herman Miller x Logitech Embody chair](https://www.logitechg.com/en-us/logitech-g-and-herman-miller.html).
   A bit pricey, but very comfortable.
@@ -36,11 +35,11 @@ Also: a Xiaomi monitor light bar, and a Logitech C920s webcam.
   [Minaal Carry-on 2.0](https://www.minaal.com/products/minaal-carry-on-bag/?variant=12494163140)
   (with packing cubes). I love it!
 
-## IDE
+## Agents & Editor
 
-- VS Code is my favourite text editor so far.
-- The theme I use is Material Theme which I customized.
-- [Full list of plugins that I Can't Live Without](https://github.com/maxpou/dotfiles/blob/master/vscode/install_plugin.sh).
+- I use [Orca](https://orca.dev). It's a very good tool to run multiple AI agents in isolated git worktrees.
+- I mostly use OpenAI and Anthropic models and harnesses (Codex and Claude Code). I switch between them, depending on which one is the best at the moment.
+- I still use a bit of VS Code when I need to jump into the code. The theme I use is Material Theme which I customized. Here's also [my list of plugins](https://github.com/maxpou/dotfiles/blob/master/vscode/install_plugin.sh).
 
 ![my ide](./ide.png)
 
@@ -49,23 +48,17 @@ All of my config files (VS Code settings, bash aliases, git config...) are acces
 
 ## Browser
 
-My main browser is [Brave](https://brave.com/). I also use the following extensions:
+My main browser is Chrome with these extensions:
 
 - [uBlock Origin](https://chrome.google.com/webstore/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm)
-  and [Privacy Badger](https://privacybadger.org/) to preserve my privacy on the internets
-- [Grammarly](https://chrome.google.com/webstore/detail/grammarly-for-chrome/kbfnbcaeplbcioakkpcpgfkobkghlhen)
-- [React](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi)
-  and
-  [Vue.js](https://chrome.google.com/webstore/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  devtool extensions
+  and [Privacy Badger](https://privacybadger.org/) to preserve my privacy on the internet and avoid ads
+- [Grammarly](https://chrome.google.com/webstore/detail/grammarly-for-chrome/kbfnbcaeplbcioakkpcpgfkobkghlhen) to reduce my typos
 - [Accessibility Insights](https://accessibilityinsights.io) and [axe](https://www.deque.com/axe/)
   for Accessibility audits
-- [LastPass](https://chrome.google.com/webstore/detail/lastpass-free-password-ma/hdokiejnpimakedhajhdlcegeplioahd)
-  for password management
 
 ## Terminal & Command Line Apps
 
-I mostly use my terminal in VSCode. Otherwise, I use iTerm. My terminal theme is
+My terminal theme is
 [powerlevel10k](https://github.com/romkatv/powerlevel10k).
 
 ![terminal screenshot](./iterm.png)
@@ -75,18 +68,11 @@ This is the list of plugins/apps I use:
 - [Zsh](https://github.com/robbyrussell/oh-my-zsh/wiki/Installing-ZSH) with
   [Oh My Zsh](https://github.com/robbyrussell/oh-my-zsh). Oh My Zsh is a framework for managing zsh
   configuration.
-- [Lighthouse (CLI)](https://github.com/GoogleChrome/lighthouse) - Auditing, performance metrics,
-  and best practices for Progressive Web Apps.
-- [Hub](https://github.com/github/hub) - a wrapper for Git command _(Git+Hub=GitHub)_.
-- [gtop](https://github.com/aksakalli/gtop) - an alternative to activity monitor.
+- [gh](https://cli.github.com) - GitHub CLI.
 - [Tree](https://formulae.brew.sh/formula/tree) - to generate a tree (like the Tree Windows
   command).
 - [Bat](https://github.com/sharkdp/bat) - the `cat` command on steroids.
 - [n](https://github.com/tj/n) - a super handy tool for node version management.
-
-I also use Vim from time to time.
-
-![vim screenshot](./vim.png)
 
 ## Desktop Apps
 
@@ -95,31 +81,26 @@ a day, I remove it from the dock.
 
 ![dock screenshot](./dock.png)
 
-I also use these applications:
-
-- [Giphy Capture](https://giphy.com/apps/giphycapture) is my go-to screen recording app when I need
-  to share something with my colleagues. I found it simple to use.
-- [CrossOver](https://www.codeweavers.com/crossover) - to run Windows App on Mac (it's a paid
-  product).
+I also use [Giphy Capture](https://giphy.com/apps/giphycapture) for screen recording. It's very simple to use.
 
 Note: I now use Slack in my browser (so Grammarly can proofread my messages)
 
 ## Blogging
 
-This site is made with Gatsby.js. I use these services:
+This site is made with [Astro](https://astro.build/). I use these services:
 
-- [Grammarly](https://app.grammarly.com/) - Helps me to remove typos / proofread my posts
-- [Google Docs](http://docs.new/) - Helps me to remove typos / proofread my posts
 - [Squoosh](https://squoosh.app) - Image compression
-- [Remove.bg](https://www.remove.bg) - Remove background on png
+- [Remove.bg](https://www.remove.bg) - Removes PNG backgrounds
 - [Keynote (Apple)](https://www.apple.com/keynote/) - To draw schemas
 - [Plausible](https://plausible.io/maxpou.fr) - For ethical analytics
 - [Netlify](https://www.netlify.com) - To preview my pull requests
 - [GitHub](https://github.com/maxpou/maxpou.fr) - Where I host my code and run CI/CD pipelines
 
+I also use AI to proofread my posts and sometimes generate pictures/assets. But I do not delegate the writing.
+
 ## Gaming
 
-- I play mostly Age Of Empire 2 DE on my MacBook (thanks CrossOver)
+- I play mostly Age of Empires II: DE on my MacBook
 - For other games, I rely on [xCloud](https://www.xbox.com/en-US/play) (Xbox's cloud gaming
   platform)
 - [Xbox Elite Controller Series 2](https://www.xbox.com/en-IE/accessories/controllers/elite-wireless-controller-series-2)
