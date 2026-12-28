@@ -82,11 +82,7 @@ const robotsContent = seo?.noindex ? 'noindex, follow' : 'index, follow'
 <meta property="og:locale" content="en_US" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-{
-  seo?.ogImage && (
-    <meta property="og:image" content={new URL(seo.ogImage, Astro.url)} />
-  )
-}
+<meta property="og:image" content={new URL(ogImage, Astro.url)} />
 {
   seo?.type === 'article' && seo.publishedTime && (
     <meta property="article:published_time" content={seo.publishedTime} />
